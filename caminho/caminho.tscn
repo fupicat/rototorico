@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://c6a42g6qxstny"]
+
+[ext_resource type="Script" uid="uid://co7qryjph3l06" path="res://caminho/caminho.gd" id="1_7xdgt"]
+[ext_resource type="Script" uid="uid://b6eca3bxa5tva" path="res://pos.gd" id="2_v1oci"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(98, 270)
+
+[node name="Caminho" type="Node2D" unique_id=1470946734]
+script = ExtResource("1_7xdgt")
+
+[node name="TimerCarros" type="Timer" parent="." unique_id=822958199]
+one_shot = true
+
+[node name="TimerPedestres" type="Timer" parent="." unique_id=825903066]
+one_shot = true
+
+[node name="Pos0" type="Marker2D" parent="." unique_id=1052371742]
+position = Vector2(-797, 49)
+script = ExtResource("2_v1oci")
+
+[node name="Pos1" type="Marker2D" parent="." unique_id=1654729477]
+position = Vector2(-605, 49)
+script = ExtResource("2_v1oci")
+
+[node name="Pos2" type="Marker2D" parent="." unique_id=1177600996]
+position = Vector2(-469, 49)
+script = ExtResource("2_v1oci")
+
+[node name="Pos3" type="Marker2D" parent="." unique_id=812426616]
+position = Vector2(407, 53)
+script = ExtResource("2_v1oci")
+
+[node name="Pos4" type="Marker2D" parent="." unique_id=348709269]
+position = Vector2(765, 53)
+script = ExtResource("2_v1oci")
+
+[node name="Button" type="Button" parent="." unique_id=206041430]
+offset_left = -532.0
+offset_top = -241.0
+offset_right = -312.0
+offset_bottom = -172.0
+toggle_mode = true
+text = "TRAVAR"
+
+[node name="NaoPedestrar" type="Area2D" parent="." unique_id=1977881128]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NaoPedestrar" unique_id=1762822825]
+position = Vector2(-348, -9)
+shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="SpawnerPedestre" type="Marker2D" parent="." unique_id=416737568]
+position = Vector2(-348, 712)
+
+[connection signal="timeout" from="TimerCarros" to="." method="_on_timer_carros_timeout"]
+[connection signal="timeout" from="TimerPedestres" to="." method="_on_timer_pedestres_timeout"]
+[connection signal="toggled" from="Button" to="." method="_on_button_toggled"]

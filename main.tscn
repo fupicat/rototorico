@@ -2,8 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c7k122t34bmkt" path="res://rascunho.png" id="1_1bvp3"]
 [ext_resource type="Script" uid="uid://ypqv8gmoq873" path="res://rotatoria.gd" id="2_h2yge"]
-[ext_resource type="Script" uid="uid://b6eca3bxa5tva" path="res://pos.gd" id="4_1bvp3"]
-[ext_resource type="Script" uid="uid://co7qryjph3l06" path="res://caminho.gd" id="4_272bh"]
+[ext_resource type="PackedScene" uid="uid://c6a42g6qxstny" path="res://caminho/caminho.tscn" id="3_1bvp3"]
 
 [sub_resource type="Curve2D" id="Curve2D_5vw27"]
 _data = {
@@ -14,7 +13,7 @@ point_count = 5
 [node name="Main" type="Node2D" unique_id=364109429]
 
 [node name="Rascunho" type="Sprite2D" parent="." unique_id=598897530]
-self_modulate = Color(1, 1, 1, 0.10980392)
+self_modulate = Color(1, 1, 1, 0.2509804)
 position = Vector2(640, 640)
 texture = ExtResource("1_1bvp3")
 
@@ -24,101 +23,21 @@ position = Vector2(640, 640)
 curve = SubResource("Curve2D_5vw27")
 script = ExtResource("2_h2yge")
 
-[node name="Caminho1" type="Node2D" parent="." unique_id=789766111]
+[node name="Caminho" parent="." unique_id=1470946734 node_paths=PackedStringArray("oposto") instance=ExtResource("3_1bvp3")]
 position = Vector2(640, 640)
-script = ExtResource("4_272bh")
+oposto = NodePath("../Caminho3")
 
-[node name="Pos0" type="Marker2D" parent="Caminho1" unique_id=2097196883]
-position = Vector2(-797, 49)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos1" type="Marker2D" parent="Caminho1" unique_id=609166987]
-position = Vector2(-557, 49)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos2" type="Marker2D" parent="Caminho1" unique_id=986384833]
-position = Vector2(-421, 49)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos3" type="Marker2D" parent="Caminho1" unique_id=1199679801]
-position = Vector2(407, 53)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos4" type="Marker2D" parent="Caminho1" unique_id=465051570]
-position = Vector2(765, 53)
-script = ExtResource("4_1bvp3")
-
-[node name="Caminho2" type="Node2D" parent="." unique_id=778631436]
-position = Vector2(640, 640)
+[node name="Caminho2" parent="." unique_id=567239591 node_paths=PackedStringArray("oposto") instance=ExtResource("3_1bvp3")]
+position = Vector2(631, 635)
 rotation = 1.5707964
-script = ExtResource("4_272bh")
+oposto = NodePath("../Caminho4")
 
-[node name="Pos0" type="Marker2D" parent="Caminho2" unique_id=1613509892]
-position = Vector2(-797, 49)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos1" type="Marker2D" parent="Caminho2" unique_id=1409609631]
-position = Vector2(-557, 49)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos2" type="Marker2D" parent="Caminho2" unique_id=961987560]
-position = Vector2(-421, 49)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos3" type="Marker2D" parent="Caminho2" unique_id=1798675348]
-position = Vector2(407, 53)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos4" type="Marker2D" parent="Caminho2" unique_id=1061211530]
-position = Vector2(765, 53)
-script = ExtResource("4_1bvp3")
-
-[node name="Caminho3" type="Node2D" parent="." unique_id=96404375]
-position = Vector2(640, 640)
+[node name="Caminho3" parent="." unique_id=522088464 node_paths=PackedStringArray("oposto") instance=ExtResource("3_1bvp3")]
+position = Vector2(642, 622)
 rotation = 3.1415927
-script = ExtResource("4_272bh")
+oposto = NodePath("../Caminho")
 
-[node name="Pos0" type="Marker2D" parent="Caminho3" unique_id=771651158]
-position = Vector2(-797, 49)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos1" type="Marker2D" parent="Caminho3" unique_id=1206042557]
-position = Vector2(-557, 49)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos2" type="Marker2D" parent="Caminho3" unique_id=1613619653]
-position = Vector2(-421, 49)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos3" type="Marker2D" parent="Caminho3" unique_id=2140823920]
-position = Vector2(407, 53)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos4" type="Marker2D" parent="Caminho3" unique_id=1693228976]
-position = Vector2(765, 53)
-script = ExtResource("4_1bvp3")
-
-[node name="Caminho4" type="Node2D" parent="." unique_id=1550343015]
-position = Vector2(640, 640)
+[node name="Caminho4" parent="." unique_id=1007734567 node_paths=PackedStringArray("oposto") instance=ExtResource("3_1bvp3")]
+position = Vector2(648, 644)
 rotation = 4.712389
-script = ExtResource("4_272bh")
-
-[node name="Pos0" type="Marker2D" parent="Caminho4" unique_id=1299253471]
-position = Vector2(-797, 49)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos1" type="Marker2D" parent="Caminho4" unique_id=760674954]
-position = Vector2(-557, 49)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos2" type="Marker2D" parent="Caminho4" unique_id=305424474]
-position = Vector2(-421, 49)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos3" type="Marker2D" parent="Caminho4" unique_id=1730647893]
-position = Vector2(407, 53)
-script = ExtResource("4_1bvp3")
-
-[node name="Pos4" type="Marker2D" parent="Caminho4" unique_id=598968382]
-position = Vector2(765, 53)
-script = ExtResource("4_1bvp3")
+oposto = NodePath("../Caminho2")

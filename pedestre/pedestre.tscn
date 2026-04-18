@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bwjo3rfippp83"]
+
+[ext_resource type="Script" uid="uid://c3c4ar03750tk" path="res://pedestre/pedestre.gd" id="1_3os15"]
+[ext_resource type="Texture2D" uid="uid://d1g0eii4jcwng" path="res://icon.svg" id="2_ow37h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lquwl"]
+radius = 84.77436
+
+[node name="Pedestre" type="Area2D" unique_id=1637352828]
+scale = Vector2(0.578125, 0.578125)
+script = ExtResource("1_3os15")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=101373375]
+shape = SubResource("CircleShape2D_lquwl")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=164854306]
+texture = ExtResource("2_ow37h")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1282305058]
+target_position = Vector2(0, -120)
+collide_with_areas = true
+collide_with_bodies = false
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
