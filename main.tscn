@@ -12,6 +12,17 @@
 [ext_resource type="Script" uid="uid://b2a0yjk5qxhsn" path="res://dificuldade.gd" id="6_dg77c"]
 [ext_resource type="Texture2D" uid="uid://dl0u8xl44gnp8" path="res://decoracao/tempo.png" id="7_4c57u"]
 [ext_resource type="Texture2D" uid="uid://dt243gl16qyu0" path="res://decoracao/frente.png" id="9_efxa6"]
+[ext_resource type="Texture2D" uid="uid://daa8b1elkhg1u" path="res://curto/vazia.png" id="12_w48qg"]
+[ext_resource type="Script" uid="uid://dtube5oevwx7l" path="res://curto/curto.gd" id="13_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://2h05c4ugbwm8" path="res://curto/cheia.png" id="13_vivmo"]
+[ext_resource type="Texture2D" uid="uid://gsdpxdaalmlc" path="res://brabeza/erm.png" id="15_074og"]
+[ext_resource type="Texture2D" uid="uid://h7edv8syb0hc" path="res://brabeza/huh.png" id="16_cegan"]
+[ext_resource type="Texture2D" uid="uid://cbuc2nh62par" path="res://brabeza/grrrr.png" id="17_82xsv"]
+[ext_resource type="Texture2D" uid="uid://f2oj73sb12cv" path="res://interface/game_over.png" id="19_getpj"]
+[ext_resource type="Texture2D" uid="uid://cyk3q2nrh88wc" path="res://interface/norgets.png" id="20_ryguw"]
+[ext_resource type="Texture2D" uid="uid://nr3bnxc7j46w" path="res://interface/de_novo.png" id="21_d13ii"]
+[ext_resource type="Texture2D" uid="uid://ds4nu8ah3upch" path="res://interface/de_novo_press.png" id="22_d13ii"]
+[ext_resource type="Texture2D" uid="uid://bnbw62djg8c2a" path="res://interface/de_novo_hover.png" id="23_1u8w0"]
 
 [sub_resource type="Curve2D" id="Curve2D_5vw27"]
 _data = {
@@ -19,7 +30,7 @@ _data = {
 }
 point_count = 5
 
-[sub_resource type="Resource" id="Resource_ycdy4"]
+[sub_resource type="Resource" id="Resource_cegan"]
 script = ExtResource("6_dg77c")
 min_carros_tempo = 3.0
 max_carros_tempo = 10.0
@@ -27,26 +38,302 @@ min_pedestre_tempo = 5.0
 max_pedestre_tempo = 10.0
 metadata/_custom_type_script = "uid://b2a0yjk5qxhsn"
 
-[sub_resource type="Resource" id="Resource_dg77c"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cegan"]
+size = Vector2(63, 253)
+
+[sub_resource type="Resource" id="Resource_074og"]
 script = ExtResource("6_dg77c")
-min_carros_tempo = 999999.0
-max_carros_tempo = 999999.0
-min_pedestre_tempo = 999999.0
-max_pedestre_tempo = 999999.0
+min_carros_tempo = 3.0
+max_carros_tempo = 10.0
+min_pedestre_tempo = 5.0
+max_pedestre_tempo = 10.0
 metadata/_custom_type_script = "uid://b2a0yjk5qxhsn"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_82xsv"]
+size = Vector2(112, 268)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kek77"]
 size = Vector2(19, 74)
 
+[sub_resource type="Resource" id="Resource_82xsv"]
+script = ExtResource("6_dg77c")
+min_carros_tempo = 3.0
+max_carros_tempo = 10.0
+min_pedestre_tempo = 5.0
+max_pedestre_tempo = 10.0
+metadata/_custom_type_script = "uid://b2a0yjk5qxhsn"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_074og"]
+size = Vector2(63, 288.00003)
+
+[sub_resource type="Resource" id="Resource_getpj"]
+script = ExtResource("6_dg77c")
+min_carros_tempo = 3.0
+max_carros_tempo = 10.0
+min_pedestre_tempo = 5.0
+max_pedestre_tempo = 10.0
+metadata/_custom_type_script = "uid://b2a0yjk5qxhsn"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_getpj"]
+size = Vector2(82, 268)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
 size = Vector2(20, 74)
+
+[sub_resource type="Animation" id="Animation_vivmo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2cqfq"]
+resource_name = "pulsar"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.54901963), Color(1, 1, 1, 0.27450982), Color(1, 1, 1, 0.54901963)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yaehf"]
+_data = {
+&"RESET": SubResource("Animation_vivmo"),
+&"pulsar": SubResource("Animation_2cqfq")
+}
+
+[sub_resource type="Animation" id="Animation_074og"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_cegan"]
+resource_name = "pop"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.3, 0.7), Vector2(0.8, 1.2), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_82xsv"]
+_data = {
+&"RESET": SubResource("Animation_074og"),
+&"pop": SubResource("Animation_cegan")
+}
+
+[sub_resource type="Animation" id="Animation_d13ii"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Norgets:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.2974309, 1.2974309)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Norgets:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TextureButton:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(340, 889)]
+}
+
+[sub_resource type="Animation" id="Animation_1u8w0"]
+resource_name = "go"
+length = 0.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Norgets:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.4, 1.4), Vector2(1.2974309, 1.2974309)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Norgets:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-6.283185307179586, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TextureButton:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(340, 1280), Vector2(340, 820), Vector2(340, 889)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0odxb"]
+_data = {
+&"RESET": SubResource("Animation_d13ii"),
+&"go": SubResource("Animation_1u8w0")
+}
 
 [sub_resource type="LabelSettings" id="LabelSettings_272bh"]
 font_size = 36
 font_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_1bvp3"]
-font_size = 87
+[sub_resource type="Animation" id="Animation_0odxb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_lswn8"]
+resource_name = "in"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_a6jrf"]
+resource_name = "out"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xuqvo"]
+_data = {
+&"RESET": SubResource("Animation_0odxb"),
+&"in": SubResource("Animation_lswn8"),
+&"out": SubResource("Animation_a6jrf")
+}
 
 [node name="Main" type="Node2D" unique_id=364109429]
 script = ExtResource("1_efxa6")
@@ -71,16 +358,24 @@ script = ExtResource("2_h2yge")
 [node name="Caminho" parent="." unique_id=1470946734 node_paths=PackedStringArray("oposto") instance=ExtResource("3_1bvp3")]
 position = Vector2(640, 640)
 oposto = NodePath("../Caminho3")
-dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_ycdy4")])
+dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_cegan")])
+
+[node name="CollisionShape2D" parent="Caminho/NaoPedestrar" parent_id_path=PackedInt32Array(1470946734, 1977881128) index="0" unique_id=1762822825]
+position = Vector2(-325.5, -7.5)
+shape = SubResource("RectangleShape2D_cegan")
 
 [node name="Caminho2" parent="." unique_id=567239591 node_paths=PackedStringArray("oposto") instance=ExtResource("3_1bvp3")]
 position = Vector2(640, 640)
 rotation = 1.5707964
 oposto = NodePath("../Caminho4")
-dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_dg77c")])
+dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_074og")])
+
+[node name="CollisionShape2D" parent="Caminho2/NaoPedestrar" parent_id_path=PackedInt32Array(567239591, 1977881128) index="0" unique_id=1762822825]
+position = Vector2(-350.00006, 0)
+shape = SubResource("RectangleShape2D_82xsv")
 
 [node name="SpawnerPedestre" parent="Caminho2" index="8" unique_id=416737568]
-position = Vector2(-338, 712)
+position = Vector2(-347, 712)
 
 [node name="Sinal" parent="Caminho2" index="9" unique_id=106601694]
 position = Vector2(-443.5, 201)
@@ -104,7 +399,11 @@ shape = SubResource("RectangleShape2D_kek77")
 position = Vector2(640, 640)
 rotation = 3.1415927
 oposto = NodePath("../Caminho")
-dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_ycdy4")])
+dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_82xsv")])
+
+[node name="CollisionShape2D" parent="Caminho3/NaoPedestrar" parent_id_path=PackedInt32Array(522088464, 1977881128) index="0" unique_id=1762822825]
+position = Vector2(-325.5, 10)
+shape = SubResource("RectangleShape2D_074og")
 
 [node name="Sinal" parent="Caminho3" index="9" unique_id=106601694]
 rotation = -3.1415927
@@ -118,16 +417,20 @@ position = Vector2(-326, -232)
 rotation = -3.1415927
 
 [node name="CollisionShape2D" parent="Caminho3/Galinheiro" index="2" unique_id=454492436]
-position = Vector2(0, 9)
+position = Vector2(0, 2)
 
 [node name="Caminho4" parent="." unique_id=1007734567 node_paths=PackedStringArray("oposto") instance=ExtResource("3_1bvp3")]
 position = Vector2(640, 640)
 rotation = 4.712389
 oposto = NodePath("../Caminho2")
-dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_dg77c")])
+dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_getpj")])
+
+[node name="CollisionShape2D" parent="Caminho4/NaoPedestrar" parent_id_path=PackedInt32Array(1007734567, 1977881128) index="0" unique_id=1762822825]
+position = Vector2(-316, 0)
+shape = SubResource("RectangleShape2D_getpj")
 
 [node name="SpawnerPedestre" parent="Caminho4" index="8" unique_id=416737568]
-position = Vector2(-321, 712)
+position = Vector2(-313, 712)
 
 [node name="Sinal" parent="Caminho4" index="9" unique_id=106601694]
 position = Vector2(-442, 199)
@@ -151,57 +454,121 @@ shape = SubResource("RectangleShape2D_4c57u")
 position = Vector2(640, 640)
 texture = ExtResource("9_efxa6")
 
-[node name="Eba" type="Sprite2D" parent="." unique_id=921817006]
-position = Vector2(640, 640)
-texture = ExtResource("6_4c57u")
+[node name="Curto" type="TextureProgressBar" parent="." unique_id=1918210804]
+offset_left = 1160.0
+offset_top = -1.0
+offset_right = 1281.0
+offset_bottom = 500.0
+step = 0.01
+fill_mode = 3
+texture_under = ExtResource("12_w48qg")
+texture_progress = ExtResource("13_vivmo")
+texture_progress_offset = Vector2(24.715, 24.345)
+script = ExtResource("13_2cqfq")
 
-[node name="Tempo2" type="Sprite2D" parent="." unique_id=2008237957]
-position = Vector2(138, 64)
-texture = ExtResource("7_4c57u")
-
-[node name="Tempo" type="Label" parent="." unique_id=1089568558]
-offset_left = 124.0
-offset_top = 33.0
-offset_right = 231.0
-offset_bottom = 83.0
-text = "00:00"
-label_settings = SubResource("LabelSettings_272bh")
-script = ExtResource("4_7mycd")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Curto" unique_id=1567989003]
+libraries/ = SubResource("AnimationLibrary_yaehf")
 
 [node name="BrabezaBar" type="ProgressBar" parent="." unique_id=1904499999]
+self_modulate = Color(1, 1, 1, 0)
 offset_left = 526.0
 offset_top = 530.0
 offset_right = 749.0
 offset_bottom = 744.0
+pivot_offset = Vector2(114, 110)
 script = ExtResource("4_1bvp3")
 
-[node name="GameOver" type="ColorRect" parent="." unique_id=1773910053]
+[node name="Eba" type="Sprite2D" parent="BrabezaBar" unique_id=921817006]
+position = Vector2(114, 110)
+texture = ExtResource("6_4c57u")
+
+[node name="Erm" type="Sprite2D" parent="BrabezaBar" unique_id=1523173874]
 visible = false
+position = Vector2(114, 110)
+texture = ExtResource("15_074og")
+
+[node name="Huh" type="Sprite2D" parent="BrabezaBar" unique_id=1026788173]
+visible = false
+position = Vector2(114, 110)
+texture = ExtResource("16_cegan")
+
+[node name="Grrrr" type="Sprite2D" parent="BrabezaBar" unique_id=713642378]
+visible = false
+position = Vector2(113, 82)
+texture = ExtResource("17_82xsv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BrabezaBar" unique_id=667804238]
+libraries/ = SubResource("AnimationLibrary_82xsv")
+
+[node name="GameOver" type="ColorRect" parent="." unique_id=1773910053]
+z_index = 10
 offset_left = -13.0
 offset_top = -10.0
 offset_right = 1289.0
 offset_bottom = 1289.0
-color = Color(0, 0, 0, 0.5803922)
+color = Color(0, 0, 0, 0.5882353)
 script = ExtResource("5_lquwl")
 
-[node name="Label" type="Label" parent="GameOver" unique_id=1397400976]
-layout_mode = 0
-offset_left = 292.0
-offset_top = 582.0
-offset_right = 1030.0
-offset_bottom = 701.0
-text = "GAME OVER!!!!!!!!!!"
-label_settings = SubResource("LabelSettings_1bvp3")
+[node name="Norgets" type="Sprite2D" parent="GameOver" unique_id=1863418988]
+position = Vector2(646, 519.25)
+scale = Vector2(1.2974309, 1.2974309)
+texture = ExtResource("20_ryguw")
 
-[node name="Button" type="Button" parent="GameOver" unique_id=807863086]
-layout_mode = 0
-offset_left = 539.0
-offset_top = 725.0
-offset_right = 766.0
-offset_bottom = 804.0
-text = "reiniciar"
+[node name="GameOver" type="Sprite2D" parent="GameOver/Norgets" unique_id=462513122]
+position = Vector2(0, 67.0556)
+scale = Vector2(0.5799955, 0.5799955)
+texture = ExtResource("19_getpj")
 
-[connection signal="pressed" from="GameOver/Button" to="GameOver" method="_on_button_pressed"]
+[node name="TextureButton" type="TextureButton" parent="GameOver" unique_id=2017125520]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -311.0
+offset_top = -410.0
+offset_right = 311.0
+offset_bottom = -179.99854
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("21_d13ii")
+texture_pressed = ExtResource("22_d13ii")
+texture_hover = ExtResource("23_1u8w0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="GameOver" unique_id=1027632604]
+libraries/ = SubResource("AnimationLibrary_0odxb")
+
+[node name="Tempo" type="Sprite2D" parent="." unique_id=2008237957]
+z_index = 10
+position = Vector2(143, 69.5)
+texture = ExtResource("7_4c57u")
+
+[node name="Tempo" type="Label" parent="Tempo" unique_id=1089568558]
+offset_left = -14.0
+offset_top = -31.0
+offset_right = 93.0
+offset_bottom = 19.0
+text = "00:00"
+label_settings = SubResource("LabelSettings_272bh")
+script = ExtResource("4_7mycd")
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1692411050]
+visible = false
+z_index = 1000
+offset_left = -9.0
+offset_top = -7.0
+offset_right = 1294.0
+offset_bottom = 1296.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fade" unique_id=2143613977]
+libraries/ = SubResource("AnimationLibrary_xuqvo")
+autoplay = &"in"
+
+[connection signal="pressed" from="GameOver/TextureButton" to="GameOver" method="_on_button_pressed"]
 
 [editable path="Caminho"]
 [editable path="Caminho2"]

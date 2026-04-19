@@ -7,6 +7,22 @@
 [ext_resource type="Texture2D" uid="uid://c1qhwcar7vdq5" path="res://carro/carro4.png" id="5_hv77m"]
 [ext_resource type="Texture2D" uid="uid://qgmacouauy3g" path="res://carro/carro5.png" id="6_kinmu"]
 [ext_resource type="Texture2D" uid="uid://bw5km6eh7s64g" path="res://carro/coruja.png" id="7_23sy6"]
+[ext_resource type="Texture2D" uid="uid://dlwqy1qmahu4" path="res://carro/ambulancia1.png" id="7_kinmu"]
+[ext_resource type="Texture2D" uid="uid://5i6i7wfhjbg8" path="res://carro/ambulancia2.png" id="8_tdu4l"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3c111"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_kinmu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_tdu4l")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
 
 [node name="Carro" type="Node2D" unique_id=60173590]
 script = ExtResource("1_cjtcd")
@@ -14,6 +30,13 @@ texturas = Array[Texture]([ExtResource("2_cjtcd"), ExtResource("3_t4whr"), ExtRe
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1470833899]
 texture = ExtResource("2_cjtcd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1228094089]
+visible = false
+sprite_frames = SubResource("SpriteFrames_3c111")
+autoplay = "default"
+frame = 1
+frame_progress = 0.8603207
 
 [node name="Coruja" type="Sprite2D" parent="." unique_id=739581978]
 texture = ExtResource("7_23sy6")

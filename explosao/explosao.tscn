@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://44sxt8vvd4nn"]
+
+[ext_resource type="Texture2D" uid="uid://db60wqf3tmr8a" path="res://explosao/Explosão.0001.png" id="1_a043s"]
+[ext_resource type="Script" uid="uid://xwcsbhh20p3g" path="res://explosao/explosao.gd" id="1_oijbj"]
+[ext_resource type="Texture2D" uid="uid://n8dn1ay7qs4u" path="res://explosao/Explosão.0002.png" id="2_oijbj"]
+[ext_resource type="Texture2D" uid="uid://cf88pc2gvfhbw" path="res://explosao/Explosão.0003.png" id="3_gdwmd"]
+[ext_resource type="Texture2D" uid="uid://bj0lvyfs1r72d" path="res://explosao/Explosão.0004.png" id="4_dqdtu"]
+[ext_resource type="Texture2D" uid="uid://4b4rkbw1ls5p" path="res://explosao/Explosão.0005.png" id="5_g3i5h"]
+[ext_resource type="Texture2D" uid="uid://de026x4mcox0" path="res://explosao/Explosão.0006.png" id="6_xfetq"]
+[ext_resource type="Texture2D" uid="uid://d0pejvdrprc" path="res://explosao/Explosão.0007.png" id="7_g651j"]
+[ext_resource type="Texture2D" uid="uid://ck6j84rhd7hf2" path="res://explosao/Explosão.0008.png" id="8_s3uve"]
+[ext_resource type="Texture2D" uid="uid://d0k4mfyik2agq" path="res://explosao/Explosão.0009.png" id="9_cjqlu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f42di"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_a043s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_oijbj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gdwmd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dqdtu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g3i5h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xfetq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_g651j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_s3uve")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_cjqlu")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"default",
+"speed": 24.0
+}]
+
+[node name="Explosao" type="Node2D" unique_id=935382911]
+z_index = 5
+script = ExtResource("1_oijbj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1400131528]
+sprite_frames = SubResource("SpriteFrames_f42di")
+autoplay = "default"
+frame = 9
+frame_progress = 1.0
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

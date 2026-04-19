@@ -52,6 +52,14 @@ right={
 ]
 }
 
+[internationalization]
+
+locale/translation_remaps={
+"res://interface/de_novo.png": PackedStringArray("res://interface/try_again.png:en"),
+"res://interface/de_novo_hover.png": PackedStringArray("res://interface/try_again_hover.png:en"),
+"res://interface/de_novo_press.png": PackedStringArray("res://interface/try_again_press.png:en")
+}
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

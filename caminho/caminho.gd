@@ -11,10 +11,15 @@ const VERMELHO = preload("res://caminho/vermelho.png")
 @onready var rotatoria: Rotatoria = %Rotatoria
 @onready var timer_carros := $TimerCarros
 @onready var timer_pedestres := $TimerPedestres
+@onready var curto := $"../Curto"
 @export var oposto: Caminho
 @export var dificuldades: Array[Dificuldade]
 var difa: int = 0
-var bloqueado := false
+signal bloqueado_mudou(novo: bool)
+var bloqueado := false:
+	set(value):
+		bloqueado = value
+		bloqueado_mudou.emit(value)
 var pedestres: Array[Pedestre] = []
 var max_pedestres := 3
 var timer := 0.0
@@ -25,6 +30,18 @@ func _ready() -> void:
 	timer_carros.start()
 	timer_pedestres.wait_time = randf_range(dificuldades[difa].min_pedestre_tempo, dificuldades[difa].max_pedestre_tempo)
 	timer_pedestres.start()
+	curto.anao.connect(func():
+		$Sinal/Sprite.hide()
+		$Sinal/Quebrado.show()
+		$Sinal/Quebrado/AnimationPlayer.play("boing")
+		await $Sinal/Quebrado/AnimationPlayer.animation_finished
+		$Sinal/Quebrado/AnimationPlayer.play("pulsar")
+	)
+	curto.asim.connect(func():
+		$Sinal/Sprite.show()
+		$Sinal/Quebrado.hide()
+		$Sinal/AnimationPlayer.play("boing")
+	)
 
 
 func _process(delta: float) -> void:
@@ -80,6 +97,8 @@ func _on_timer_carros_timeout() -> void:
 	if pos[0].carro:
 		await pos[0].liberou
 	var carro = CARRO.instantiate() as Carro
+	if randf() < dificuldades[difa].chance_ambulancia:
+		carro.is_ambulancia = true
 	add_child(carro)
 	carro.indo_target_pos = pos[0]
 	pos[0].carro = carro
@@ -94,19 +113,25 @@ func _on_timer_pedestres_timeout() -> void:
 	if pedestres.size() >= max_pedestres:
 		return
 	var pedestre = PEDESTRE.instantiate() as Pedestre
+	if randf() < dificuldades[difa].chance_ladrao:
+		pedestre.is_ladrao = true
 	pedestres.append(pedestre)
 	pedestre.direcao = Vector2.UP.rotated(rotation)
 	pedestre.galinaceos.connect(func():
 		$Galinheiro/AnimationPlayer.stop()
 		$Galinheiro/AnimationPlayer.play("entra")
-		pedestres.erase(pedestre)
 		pedestre.queue_free()
+	)
+	pedestre.tree_exiting.connect(func():
+		pedestres.erase(pedestre)
 	)
 	add_child(pedestre)
 	pedestre.global_position = $SpawnerPedestre.global_position
 
 
 func _on_button_toggled(toggled_on: bool) -> void:
+	if curto.deu_curto:
+		return
 	bloqueado = toggled_on
 	$NaoPedestrar/Faixa/AnimationPlayer.play("in" if toggled_on else "out")
 	$Sinal/AnimationPlayer.stop()
