@@ -12,16 +12,27 @@ const MAX_INDO_WAIT := 0.4
 var procure_saida: Node2D
 signal foi()
 signal achou_saida()
+var brabeza := 0.0
 
 enum Estados {
 	ESPERANDO,
 	INDO,
 }
 
+@export var texturas: Array[Texture]
+@onready var coruja := $Coruja
+
+
+func _ready() -> void:
+	$Sprite.texture = texturas.pick_random()
+
 
 func _process(delta: float) -> void:
+	coruja.rotation = -rotation
 	match estado:
 		Estados.ESPERANDO:
+			brabeza += delta
+			Brabeza.brabeza += delta
 			global_position = indo_target_pos.global_position
 			global_rotation = indo_target_pos.global_rotation
 			if procure_saida:

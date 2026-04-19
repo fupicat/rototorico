@@ -1,8 +1,17 @@
 [gd_scene format=3 uid="uid://c5fy371g2hn6j"]
 
 [ext_resource type="Texture2D" uid="uid://c7k122t34bmkt" path="res://rascunho.png" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://diugm5aoncp8a" path="res://main.gd" id="1_efxa6"]
+[ext_resource type="Texture2D" uid="uid://rcb4ye07wunt" path="res://decoracao/fundo.png" id="1_kek77"]
 [ext_resource type="Script" uid="uid://ypqv8gmoq873" path="res://rotatoria.gd" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://c6a42g6qxstny" path="res://caminho/caminho.tscn" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://cgvfewg71wy2x" path="res://brabeza_bar.gd" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://cshjfbl255g6f" path="res://tempo.gd" id="4_7mycd"]
+[ext_resource type="Script" uid="uid://dp6tmrpo6t8cw" path="res://game_over.gd" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://dbb3ta1vgmxh6" path="res://brabeza/eba.png" id="6_4c57u"]
+[ext_resource type="Script" uid="uid://b2a0yjk5qxhsn" path="res://dificuldade.gd" id="6_dg77c"]
+[ext_resource type="Texture2D" uid="uid://dl0u8xl44gnp8" path="res://decoracao/tempo.png" id="7_4c57u"]
+[ext_resource type="Texture2D" uid="uid://dt243gl16qyu0" path="res://decoracao/frente.png" id="9_efxa6"]
 
 [sub_resource type="Curve2D" id="Curve2D_5vw27"]
 _data = {
@@ -10,9 +19,45 @@ _data = {
 }
 point_count = 5
 
+[sub_resource type="Resource" id="Resource_ycdy4"]
+script = ExtResource("6_dg77c")
+min_carros_tempo = 3.0
+max_carros_tempo = 10.0
+min_pedestre_tempo = 5.0
+max_pedestre_tempo = 10.0
+metadata/_custom_type_script = "uid://b2a0yjk5qxhsn"
+
+[sub_resource type="Resource" id="Resource_dg77c"]
+script = ExtResource("6_dg77c")
+min_carros_tempo = 999999.0
+max_carros_tempo = 999999.0
+min_pedestre_tempo = 999999.0
+max_pedestre_tempo = 999999.0
+metadata/_custom_type_script = "uid://b2a0yjk5qxhsn"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kek77"]
+size = Vector2(19, 74)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
+size = Vector2(20, 74)
+
+[sub_resource type="LabelSettings" id="LabelSettings_272bh"]
+font_size = 36
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1bvp3"]
+font_size = 87
+
 [node name="Main" type="Node2D" unique_id=364109429]
+script = ExtResource("1_efxa6")
+
+[node name="Fundo" type="Sprite2D" parent="." unique_id=1468237100]
+z_index = -5
+position = Vector2(640, 640)
+texture = ExtResource("1_kek77")
 
 [node name="Rascunho" type="Sprite2D" parent="." unique_id=598897530]
+visible = false
 self_modulate = Color(1, 1, 1, 0.2509804)
 position = Vector2(640, 640)
 texture = ExtResource("1_1bvp3")
@@ -26,18 +71,139 @@ script = ExtResource("2_h2yge")
 [node name="Caminho" parent="." unique_id=1470946734 node_paths=PackedStringArray("oposto") instance=ExtResource("3_1bvp3")]
 position = Vector2(640, 640)
 oposto = NodePath("../Caminho3")
+dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_ycdy4")])
 
 [node name="Caminho2" parent="." unique_id=567239591 node_paths=PackedStringArray("oposto") instance=ExtResource("3_1bvp3")]
-position = Vector2(631, 635)
+position = Vector2(640, 640)
 rotation = 1.5707964
 oposto = NodePath("../Caminho4")
+dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_dg77c")])
+
+[node name="SpawnerPedestre" parent="Caminho2" index="8" unique_id=416737568]
+position = Vector2(-338, 712)
+
+[node name="Sinal" parent="Caminho2" index="9" unique_id=106601694]
+position = Vector2(-443.5, 201)
+rotation = -1.5707964
+
+[node name="Button" parent="Caminho2" index="10" unique_id=206041430]
+offset_left = -515.0144
+offset_top = 162.06458
+offset_right = -384.7656
+offset_bottom = 239.28229
+
+[node name="Galinheiro" parent="Caminho2" index="11" unique_id=1877495695]
+position = Vector2(-318, -216)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" parent="Caminho2/Galinheiro" index="2" unique_id=454492436]
+position = Vector2(35.5, -15)
+shape = SubResource("RectangleShape2D_kek77")
 
 [node name="Caminho3" parent="." unique_id=522088464 node_paths=PackedStringArray("oposto") instance=ExtResource("3_1bvp3")]
-position = Vector2(642, 622)
+position = Vector2(640, 640)
 rotation = 3.1415927
 oposto = NodePath("../Caminho")
+dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_ycdy4")])
+
+[node name="Sinal" parent="Caminho3" index="9" unique_id=106601694]
+rotation = -3.1415927
+
+[node name="Button" parent="Caminho3" index="10" unique_id=206041430]
+offset_top = 169.15207
+offset_bottom = 299.74524
+
+[node name="Galinheiro" parent="Caminho3" index="11" unique_id=1877495695]
+position = Vector2(-326, -232)
+rotation = -3.1415927
+
+[node name="CollisionShape2D" parent="Caminho3/Galinheiro" index="2" unique_id=454492436]
+position = Vector2(0, 9)
 
 [node name="Caminho4" parent="." unique_id=1007734567 node_paths=PackedStringArray("oposto") instance=ExtResource("3_1bvp3")]
-position = Vector2(648, 644)
+position = Vector2(640, 640)
 rotation = 4.712389
 oposto = NodePath("../Caminho2")
+dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_dg77c")])
+
+[node name="SpawnerPedestre" parent="Caminho4" index="8" unique_id=416737568]
+position = Vector2(-321, 712)
+
+[node name="Sinal" parent="Caminho4" index="9" unique_id=106601694]
+position = Vector2(-442, 199)
+rotation = -4.712389
+
+[node name="Button" parent="Caminho4" index="10" unique_id=206041430]
+offset_left = -499.9519
+offset_top = 159.92773
+offset_right = -369.90356
+offset_bottom = 238.03601
+
+[node name="Galinheiro" parent="Caminho4" index="11" unique_id=1877495695]
+position = Vector2(-334, -216)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" parent="Caminho4/Galinheiro" index="2" unique_id=454492436]
+position = Vector2(-35, -15)
+shape = SubResource("RectangleShape2D_4c57u")
+
+[node name="Frente" type="Sprite2D" parent="." unique_id=677102749]
+position = Vector2(640, 640)
+texture = ExtResource("9_efxa6")
+
+[node name="Eba" type="Sprite2D" parent="." unique_id=921817006]
+position = Vector2(640, 640)
+texture = ExtResource("6_4c57u")
+
+[node name="Tempo2" type="Sprite2D" parent="." unique_id=2008237957]
+position = Vector2(138, 64)
+texture = ExtResource("7_4c57u")
+
+[node name="Tempo" type="Label" parent="." unique_id=1089568558]
+offset_left = 124.0
+offset_top = 33.0
+offset_right = 231.0
+offset_bottom = 83.0
+text = "00:00"
+label_settings = SubResource("LabelSettings_272bh")
+script = ExtResource("4_7mycd")
+
+[node name="BrabezaBar" type="ProgressBar" parent="." unique_id=1904499999]
+offset_left = 526.0
+offset_top = 530.0
+offset_right = 749.0
+offset_bottom = 744.0
+script = ExtResource("4_1bvp3")
+
+[node name="GameOver" type="ColorRect" parent="." unique_id=1773910053]
+visible = false
+offset_left = -13.0
+offset_top = -10.0
+offset_right = 1289.0
+offset_bottom = 1289.0
+color = Color(0, 0, 0, 0.5803922)
+script = ExtResource("5_lquwl")
+
+[node name="Label" type="Label" parent="GameOver" unique_id=1397400976]
+layout_mode = 0
+offset_left = 292.0
+offset_top = 582.0
+offset_right = 1030.0
+offset_bottom = 701.0
+text = "GAME OVER!!!!!!!!!!"
+label_settings = SubResource("LabelSettings_1bvp3")
+
+[node name="Button" type="Button" parent="GameOver" unique_id=807863086]
+layout_mode = 0
+offset_left = 539.0
+offset_top = 725.0
+offset_right = 766.0
+offset_bottom = 804.0
+text = "reiniciar"
+
+[connection signal="pressed" from="GameOver/Button" to="GameOver" method="_on_button_pressed"]
+
+[editable path="Caminho"]
+[editable path="Caminho2"]
+[editable path="Caminho3"]
+[editable path="Caminho4"]

@@ -1,12 +1,19 @@
 [gd_scene format=3 uid="uid://bh81we7rdsnjt"]
 
 [ext_resource type="Script" uid="uid://dth43fbfvglbr" path="res://carro/carro.gd" id="1_cjtcd"]
-[ext_resource type="Texture2D" uid="uid://d1g0eii4jcwng" path="res://icon.svg" id="2_lv8od"]
+[ext_resource type="Texture2D" uid="uid://j2hvaipfp13e" path="res://carro/carro1.png" id="2_cjtcd"]
+[ext_resource type="Texture2D" uid="uid://d0ff8mham22ge" path="res://carro/carro2.png" id="3_t4whr"]
+[ext_resource type="Texture2D" uid="uid://dq66da7omhcfm" path="res://carro/carro3.png" id="4_23sy6"]
+[ext_resource type="Texture2D" uid="uid://c1qhwcar7vdq5" path="res://carro/carro4.png" id="5_hv77m"]
+[ext_resource type="Texture2D" uid="uid://qgmacouauy3g" path="res://carro/carro5.png" id="6_kinmu"]
+[ext_resource type="Texture2D" uid="uid://bw5km6eh7s64g" path="res://carro/coruja.png" id="7_23sy6"]
 
-[node name="Carro" type="Node2D" unique_id=60173590 node_paths=PackedStringArray("caminho")]
+[node name="Carro" type="Node2D" unique_id=60173590]
 script = ExtResource("1_cjtcd")
-caminho = NodePath("")
+texturas = Array[Texture]([ExtResource("2_cjtcd"), ExtResource("3_t4whr"), ExtResource("4_23sy6"), ExtResource("5_hv77m"), ExtResource("6_kinmu")])
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1453321668]
-scale = Vector2(0.9116881, 0.6169585)
-texture = ExtResource("2_lv8od")
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1470833899]
+texture = ExtResource("2_cjtcd")
+
+[node name="Coruja" type="Sprite2D" parent="." unique_id=739581978]
+texture = ExtResource("7_23sy6")

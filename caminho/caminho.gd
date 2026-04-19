@@ -4,24 +4,37 @@ extends Node2D
 
 const CARRO = preload("res://carro/carro.tscn")
 const PEDESTRE = preload("res://pedestre/pedestre.tscn")
+const VERDE = preload("res://caminho/verde.png")
+const VERMELHO = preload("res://caminho/vermelho.png")
 
 @onready var pos: Array[Pos] = [$Pos0, $Pos1, $Pos2, $Pos3, $Pos4]
 @onready var rotatoria: Rotatoria = %Rotatoria
 @onready var timer_carros := $TimerCarros
 @onready var timer_pedestres := $TimerPedestres
 @export var oposto: Caminho
+@export var dificuldades: Array[Dificuldade]
+var difa: int = 0
 var bloqueado := false
 var pedestres: Array[Pedestre] = []
+var max_pedestres := 3
+var timer := 0.0
 
 
 func _ready() -> void:
-	timer_carros.wait_time = randf_range(0.3, 2.0)
+	timer_carros.wait_time = randf_range(dificuldades[difa].min_carros_tempo, dificuldades[difa].max_carros_tempo)
 	timer_carros.start()
-	timer_pedestres.wait_time = randf_range(1.0, 2.0)
+	timer_pedestres.wait_time = randf_range(dificuldades[difa].min_pedestre_tempo, dificuldades[difa].max_pedestre_tempo)
 	timer_pedestres.start()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	timer += delta
+	if difa != dificuldades.size() - 1 and timer >= dificuldades[difa + 1].tempo_necessario:
+		difa += 1
+		timer_carros.wait_time = randf_range(dificuldades[difa].min_carros_tempo, dificuldades[difa].max_carros_tempo)
+		timer_carros.start()
+		timer_pedestres.wait_time = randf_range(dificuldades[difa].min_pedestre_tempo, dificuldades[difa].max_pedestre_tempo)
+		timer_pedestres.start()
 	for i in range(pos.size()):
 		var carro := pos[i].carro
 		if carro and carro.estado == Carro.Estados.ESPERANDO and not pos[i+1].carro:
@@ -71,25 +84,32 @@ func _on_timer_carros_timeout() -> void:
 	carro.indo_target_pos = pos[0]
 	pos[0].carro = carro
 	carro.global_position = pos[0].global_position
-	timer_carros.wait_time = randf_range(0.3, 2.0)
+	timer_carros.wait_time = randf_range(dificuldades[difa].min_carros_tempo, dificuldades[difa].max_carros_tempo)
 	timer_carros.start()
 
 
 func _on_timer_pedestres_timeout() -> void:
-	timer_pedestres.wait_time = randf_range(1.0, 2.0)
+	timer_pedestres.wait_time = randf_range(dificuldades[difa].min_pedestre_tempo, dificuldades[difa].max_pedestre_tempo)
 	timer_pedestres.start()
-	if pedestres.size() > 10:
+	if pedestres.size() >= max_pedestres:
 		return
 	var pedestre = PEDESTRE.instantiate() as Pedestre
 	pedestres.append(pedestre)
+	pedestre.direcao = Vector2.UP.rotated(rotation)
+	pedestre.galinaceos.connect(func():
+		$Galinheiro/AnimationPlayer.stop()
+		$Galinheiro/AnimationPlayer.play("entra")
+		pedestres.erase(pedestre)
+		pedestre.queue_free()
+	)
 	add_child(pedestre)
 	pedestre.global_position = $SpawnerPedestre.global_position
-	pedestre.direcao = Vector2.UP.rotated(rotation)
-	pedestre.tree_exiting.connect(func():
-		pedestres.erase(pedestre)
-	)
 
 
 func _on_button_toggled(toggled_on: bool) -> void:
 	bloqueado = toggled_on
+	$NaoPedestrar/Faixa/AnimationPlayer.play("in" if toggled_on else "out")
+	$Sinal/AnimationPlayer.stop()
+	$Sinal/Sprite.texture = VERDE if toggled_on else VERMELHO
+	$Sinal/AnimationPlayer.play("boing")
 	$NaoPedestrar/CollisionShape2D.disabled = toggled_on
