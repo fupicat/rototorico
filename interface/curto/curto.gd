@@ -14,7 +14,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	value -= delta * 20
+	value -= delta * 10
 	if deu_curto and value == 0:
 		$AnimationPlayer.play("RESET")
 		deu_curto = false

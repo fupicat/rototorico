@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gsdpxdaalmlc"
-path="res://.godot/imported/erm.png-acb876b3628146c3e4240bfad0a3963d.ctex"
+uid="uid://dbb3ta1vgmxh6"
+path="res://.godot/imported/eba.png-182a8cd6a04802a61473499085588329.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://brabeza/erm.png"
-dest_files=["res://.godot/imported/erm.png-acb876b3628146c3e4240bfad0a3963d.ctex"]
+source_file="res://interface/brabeza/eba.png"
+dest_files=["res://.godot/imported/eba.png-182a8cd6a04802a61473499085588329.ctex"]
 
 [params]
 

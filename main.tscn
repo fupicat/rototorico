@@ -3,24 +3,31 @@
 [ext_resource type="Texture2D" uid="uid://c7k122t34bmkt" path="res://rascunho.png" id="1_1bvp3"]
 [ext_resource type="Script" uid="uid://diugm5aoncp8a" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Texture2D" uid="uid://rcb4ye07wunt" path="res://decoracao/fundo.png" id="1_kek77"]
-[ext_resource type="Script" uid="uid://ypqv8gmoq873" path="res://rotatoria.gd" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://ypqv8gmoq873" path="res://caminho/rotatoria.gd" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://c6a42g6qxstny" path="res://caminho/caminho.tscn" id="3_1bvp3"]
-[ext_resource type="Script" uid="uid://cgvfewg71wy2x" path="res://brabeza_bar.gd" id="4_1bvp3"]
-[ext_resource type="Script" uid="uid://cshjfbl255g6f" path="res://tempo.gd" id="4_7mycd"]
-[ext_resource type="Script" uid="uid://dp6tmrpo6t8cw" path="res://game_over.gd" id="5_lquwl"]
-[ext_resource type="Texture2D" uid="uid://dbb3ta1vgmxh6" path="res://brabeza/eba.png" id="6_4c57u"]
-[ext_resource type="Script" uid="uid://b2a0yjk5qxhsn" path="res://dificuldade.gd" id="6_dg77c"]
+[ext_resource type="Script" uid="uid://cgvfewg71wy2x" path="res://interface/brabeza/brabeza_bar.gd" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://cshjfbl255g6f" path="res://interface/tempo.gd" id="4_7mycd"]
+[ext_resource type="Script" uid="uid://dp6tmrpo6t8cw" path="res://interface/game_over.gd" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://dt8w64rjtquth" path="res://dificuldades/dificuldade_time.gd" id="6_1u8w0"]
+[ext_resource type="Texture2D" uid="uid://dbb3ta1vgmxh6" path="res://interface/brabeza/eba.png" id="6_4c57u"]
+[ext_resource type="Resource" uid="uid://d2m7u2mn8vsre" path="res://dificuldades/facil.tres" id="7_0odxb"]
 [ext_resource type="Texture2D" uid="uid://dl0u8xl44gnp8" path="res://decoracao/tempo.png" id="7_4c57u"]
+[ext_resource type="Resource" uid="uid://bpl1caf1ylm77" path="res://dificuldades/inicio_ambulancias.tres" id="8_lswn8"]
+[ext_resource type="Resource" uid="uid://du2517nj152cs" path="res://dificuldades/inicio_ladrao.tres" id="9_a6jrf"]
 [ext_resource type="Texture2D" uid="uid://dt243gl16qyu0" path="res://decoracao/frente.png" id="9_efxa6"]
-[ext_resource type="Texture2D" uid="uid://daa8b1elkhg1u" path="res://curto/vazia.png" id="12_w48qg"]
-[ext_resource type="Script" uid="uid://dtube5oevwx7l" path="res://curto/curto.gd" id="13_2cqfq"]
-[ext_resource type="Texture2D" uid="uid://2h05c4ugbwm8" path="res://curto/cheia.png" id="13_vivmo"]
-[ext_resource type="Texture2D" uid="uid://gsdpxdaalmlc" path="res://brabeza/erm.png" id="15_074og"]
-[ext_resource type="Texture2D" uid="uid://h7edv8syb0hc" path="res://brabeza/huh.png" id="16_cegan"]
-[ext_resource type="Texture2D" uid="uid://cbuc2nh62par" path="res://brabeza/grrrr.png" id="17_82xsv"]
+[ext_resource type="Resource" uid="uid://7hi12utrwrmv" path="res://dificuldades/dificil.tres" id="10_xuqvo"]
+[ext_resource type="Resource" uid="uid://bu4cgi6vukusr" path="res://dificuldades/facil_comcoisas.tres" id="11_kq58d"]
+[ext_resource type="Resource" uid="uid://dw00gptn51lk3" path="res://dificuldades/nada.tres" id="11_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://daa8b1elkhg1u" path="res://interface/curto/vazia.png" id="12_w48qg"]
+[ext_resource type="Script" uid="uid://dtube5oevwx7l" path="res://interface/curto/curto.gd" id="13_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://2h05c4ugbwm8" path="res://interface/curto/cheia.png" id="13_vivmo"]
+[ext_resource type="Texture2D" uid="uid://gsdpxdaalmlc" path="res://interface/brabeza/erm.png" id="15_074og"]
+[ext_resource type="Texture2D" uid="uid://h7edv8syb0hc" path="res://interface/brabeza/huh.png" id="16_cegan"]
+[ext_resource type="Texture2D" uid="uid://cbuc2nh62par" path="res://interface/brabeza/grrrr.png" id="17_82xsv"]
 [ext_resource type="Texture2D" uid="uid://f2oj73sb12cv" path="res://interface/game_over.png" id="19_getpj"]
 [ext_resource type="Texture2D" uid="uid://cyk3q2nrh88wc" path="res://interface/norgets.png" id="20_ryguw"]
 [ext_resource type="Texture2D" uid="uid://nr3bnxc7j46w" path="res://interface/de_novo.png" id="21_d13ii"]
+[ext_resource type="FontFile" uid="uid://hkslsabv46tu" path="res://Chewy-Regular.ttf" id="22_1u8w0"]
 [ext_resource type="Texture2D" uid="uid://ds4nu8ah3upch" path="res://interface/de_novo_press.png" id="22_d13ii"]
 [ext_resource type="Texture2D" uid="uid://bnbw62djg8c2a" path="res://interface/de_novo_hover.png" id="23_1u8w0"]
 
@@ -30,24 +37,78 @@ _data = {
 }
 point_count = 5
 
-[sub_resource type="Resource" id="Resource_cegan"]
-script = ExtResource("6_dg77c")
-min_carros_tempo = 3.0
-max_carros_tempo = 10.0
-min_pedestre_tempo = 5.0
-max_pedestre_tempo = 10.0
-metadata/_custom_type_script = "uid://b2a0yjk5qxhsn"
+[sub_resource type="Resource" id="Resource_0odxb"]
+script = ExtResource("6_1u8w0")
+dificuldade = ExtResource("7_0odxb")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_a6jrf"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 30.0
+dificuldade = ExtResource("8_lswn8")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_xuqvo"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 60.0
+dificuldade = ExtResource("9_a6jrf")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_qsp4k"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 120.0
+dificuldade = ExtResource("10_xuqvo")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_h8e4i"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 200.0
+dificuldade = ExtResource("7_0odxb")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_0cp0l"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 400.0
+dificuldade = ExtResource("11_kq58d")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_4lmeg"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 840.0
+dificuldade = ExtResource("10_xuqvo")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cegan"]
 size = Vector2(63, 253)
 
-[sub_resource type="Resource" id="Resource_074og"]
-script = ExtResource("6_dg77c")
-min_carros_tempo = 3.0
-max_carros_tempo = 10.0
-min_pedestre_tempo = 5.0
-max_pedestre_tempo = 10.0
-metadata/_custom_type_script = "uid://b2a0yjk5qxhsn"
+[sub_resource type="Resource" id="Resource_kq58d"]
+script = ExtResource("6_1u8w0")
+dificuldade = ExtResource("11_qsp4k")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_seu75"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 60.0
+dificuldade = ExtResource("7_0odxb")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_htxhm"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 240.0
+dificuldade = ExtResource("8_lswn8")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_jq2sk"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 400.0
+dificuldade = ExtResource("9_a6jrf")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_4k2k6"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 600.0
+dificuldade = ExtResource("10_xuqvo")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_82xsv"]
 size = Vector2(112, 268)
@@ -55,24 +116,84 @@ size = Vector2(112, 268)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kek77"]
 size = Vector2(19, 74)
 
-[sub_resource type="Resource" id="Resource_82xsv"]
-script = ExtResource("6_dg77c")
-min_carros_tempo = 3.0
-max_carros_tempo = 10.0
-min_pedestre_tempo = 5.0
-max_pedestre_tempo = 10.0
-metadata/_custom_type_script = "uid://b2a0yjk5qxhsn"
+[sub_resource type="Resource" id="Resource_d2t1y"]
+script = ExtResource("6_1u8w0")
+dificuldade = ExtResource("11_qsp4k")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_gngh3"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 10.0
+dificuldade = ExtResource("7_0odxb")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_0n3wm"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 60.0
+dificuldade = ExtResource("8_lswn8")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_qnost"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 120.0
+dificuldade = ExtResource("9_a6jrf")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_wnkbs"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 240.0
+dificuldade = ExtResource("10_xuqvo")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_f6a44"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 400.0
+dificuldade = ExtResource("7_0odxb")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_0cbny"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 600.0
+dificuldade = ExtResource("11_kq58d")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_hrvbo"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 1000.0
+dificuldade = ExtResource("10_xuqvo")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_074og"]
 size = Vector2(63, 288.00003)
 
-[sub_resource type="Resource" id="Resource_getpj"]
-script = ExtResource("6_dg77c")
-min_carros_tempo = 3.0
-max_carros_tempo = 10.0
-min_pedestre_tempo = 5.0
-max_pedestre_tempo = 10.0
-metadata/_custom_type_script = "uid://b2a0yjk5qxhsn"
+[sub_resource type="Resource" id="Resource_0rl1p"]
+script = ExtResource("6_1u8w0")
+dificuldade = ExtResource("11_qsp4k")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_ok6jj"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 90.0
+dificuldade = ExtResource("7_0odxb")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_facbu"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 300.0
+dificuldade = ExtResource("8_lswn8")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_b1qrp"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 460.0
+dificuldade = ExtResource("9_a6jrf")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
+
+[sub_resource type="Resource" id="Resource_come4"]
+script = ExtResource("6_1u8w0")
+tempo_necessario = 760.0
+dificuldade = ExtResource("10_xuqvo")
+metadata/_custom_type_script = "uid://dt8w64rjtquth"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_getpj"]
 size = Vector2(82, 268)
@@ -242,6 +363,7 @@ _data = {
 }
 
 [sub_resource type="LabelSettings" id="LabelSettings_272bh"]
+font = ExtResource("22_1u8w0")
 font_size = 36
 font_color = Color(0, 0, 0, 1)
 
@@ -358,7 +480,7 @@ script = ExtResource("2_h2yge")
 [node name="Caminho" parent="." unique_id=1470946734 node_paths=PackedStringArray("oposto") instance=ExtResource("3_1bvp3")]
 position = Vector2(640, 640)
 oposto = NodePath("../Caminho3")
-dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_cegan")])
+dificuldades = Array[ExtResource("6_1u8w0")]([SubResource("Resource_0odxb"), SubResource("Resource_a6jrf"), SubResource("Resource_xuqvo"), SubResource("Resource_qsp4k"), SubResource("Resource_h8e4i"), SubResource("Resource_0cp0l"), SubResource("Resource_4lmeg")])
 
 [node name="CollisionShape2D" parent="Caminho/NaoPedestrar" parent_id_path=PackedInt32Array(1470946734, 1977881128) index="0" unique_id=1762822825]
 position = Vector2(-325.5, -7.5)
@@ -368,7 +490,7 @@ shape = SubResource("RectangleShape2D_cegan")
 position = Vector2(640, 640)
 rotation = 1.5707964
 oposto = NodePath("../Caminho4")
-dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_074og")])
+dificuldades = Array[ExtResource("6_1u8w0")]([SubResource("Resource_kq58d"), SubResource("Resource_seu75"), SubResource("Resource_htxhm"), SubResource("Resource_jq2sk"), SubResource("Resource_4k2k6")])
 
 [node name="CollisionShape2D" parent="Caminho2/NaoPedestrar" parent_id_path=PackedInt32Array(567239591, 1977881128) index="0" unique_id=1762822825]
 position = Vector2(-350.00006, 0)
@@ -399,7 +521,7 @@ shape = SubResource("RectangleShape2D_kek77")
 position = Vector2(640, 640)
 rotation = 3.1415927
 oposto = NodePath("../Caminho")
-dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_82xsv")])
+dificuldades = Array[ExtResource("6_1u8w0")]([SubResource("Resource_d2t1y"), SubResource("Resource_gngh3"), SubResource("Resource_0n3wm"), SubResource("Resource_qnost"), SubResource("Resource_wnkbs"), SubResource("Resource_f6a44"), SubResource("Resource_0cbny"), SubResource("Resource_hrvbo")])
 
 [node name="CollisionShape2D" parent="Caminho3/NaoPedestrar" parent_id_path=PackedInt32Array(522088464, 1977881128) index="0" unique_id=1762822825]
 position = Vector2(-325.5, 10)
@@ -423,7 +545,7 @@ position = Vector2(0, 2)
 position = Vector2(640, 640)
 rotation = 4.712389
 oposto = NodePath("../Caminho2")
-dificuldades = Array[ExtResource("6_dg77c")]([SubResource("Resource_getpj")])
+dificuldades = Array[ExtResource("6_1u8w0")]([SubResource("Resource_0rl1p"), SubResource("Resource_ok6jj"), SubResource("Resource_facbu"), SubResource("Resource_b1qrp"), SubResource("Resource_come4")])
 
 [node name="CollisionShape2D" parent="Caminho4/NaoPedestrar" parent_id_path=PackedInt32Array(1007734567, 1977881128) index="0" unique_id=1762822825]
 position = Vector2(-316, 0)
@@ -501,6 +623,7 @@ texture = ExtResource("17_82xsv")
 libraries/ = SubResource("AnimationLibrary_82xsv")
 
 [node name="GameOver" type="ColorRect" parent="." unique_id=1773910053]
+visible = false
 z_index = 10
 offset_left = -13.0
 offset_top = -10.0
@@ -532,6 +655,7 @@ offset_right = 311.0
 offset_bottom = -179.99854
 grow_horizontal = 2
 grow_vertical = 0
+focus_mode = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("21_d13ii")
 texture_pressed = ExtResource("22_d13ii")
@@ -547,9 +671,9 @@ texture = ExtResource("7_4c57u")
 
 [node name="Tempo" type="Label" parent="Tempo" unique_id=1089568558]
 offset_left = -14.0
-offset_top = -31.0
+offset_top = -29.0
 offset_right = 93.0
-offset_bottom = 19.0
+offset_bottom = 21.0
 text = "00:00"
 label_settings = SubResource("LabelSettings_272bh")
 script = ExtResource("4_7mycd")

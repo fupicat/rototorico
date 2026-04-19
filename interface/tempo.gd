@@ -12,4 +12,4 @@ func _process(delta: float) -> void:
 	@warning_ignore("integer_division")
 	var minutos := int(tempo) / 60
 	var segundos := int(tempo) % 60
-	text = "%s:%s" % [minutos, str(segundos).pad_zeros(2)]
+	text = "%s:%s" % [str(minutos).pad_zeros(2), str(segundos).pad_zeros(2)]

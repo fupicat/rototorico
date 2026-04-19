@@ -26,7 +26,6 @@ enum Estados {
 func _ready() -> void:
 	global_rotation = 0.0
 	raio.target_position = direcao * 70
-	print(direcao)
 	if direcao.is_equal_approx(Vector2.UP):
 		anim.play("cima" + ("_ladrao" if is_ladrao else ""))
 	if direcao.is_equal_approx(Vector2.DOWN):
@@ -72,6 +71,8 @@ func _on_area_entered(area: Area2D) -> void:
 		$Got.show()
 		estado = Estados.CORRENDO
 	if area.name == "Galinheiro":
+		if is_ladrao:
+			Brabeza.brabeza += 40
 		galinaceos.emit()
 
 

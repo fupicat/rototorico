@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c6a42g6qxstny"]
 
 [ext_resource type="Script" uid="uid://co7qryjph3l06" path="res://caminho/caminho.gd" id="1_7xdgt"]
-[ext_resource type="Script" uid="uid://b6eca3bxa5tva" path="res://pos.gd" id="2_v1oci"]
+[ext_resource type="Script" uid="uid://b6eca3bxa5tva" path="res://caminho/pos.gd" id="2_v1oci"]
 [ext_resource type="Texture2D" uid="uid://uaugmp21h16i" path="res://caminho/faixa.png" id="3_v1oci"]
 [ext_resource type="Texture2D" uid="uid://c0ivw5hcqh378" path="res://caminho/vermelho.png" id="4_rr4kg"]
 [ext_resource type="Texture2D" uid="uid://bmw77jy6ig38r" path="res://caminho/quebrado.png" id="5_6a8vb"]
@@ -142,7 +142,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0.27450982), Color(1, 1, 1, 0.54901963)]
+"values": [Color(1, 1, 1, 0.43137255), Color(1, 1, 1, 0.7058824)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -167,10 +167,10 @@ tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1.0333333),
+"times": PackedFloat32Array(0, 0.5, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0.54901963), Color(1, 1, 1, 0.27450982), Color(1, 1, 1, 0.54901963)]
+"values": [Color(1, 1, 1, 0.7058824), Color(1, 1, 1, 0.43137255), Color(1, 1, 1, 0.7058824)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_t05w6"]
@@ -380,6 +380,7 @@ offset_left = -456.0
 offset_top = 158.0
 offset_right = -378.0
 offset_bottom = 287.0
+focus_mode = 0
 mouse_default_cursor_shape = 2
 toggle_mode = true
 flat = true

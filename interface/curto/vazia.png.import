@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://h7edv8syb0hc"
-path="res://.godot/imported/huh.png-da90c47958d3161a6e682ef9e1f83855.ctex"
+uid="uid://daa8b1elkhg1u"
+path="res://.godot/imported/vazia.png-7ebf0af64a7cf5c0a7e9290777fb7928.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://brabeza/huh.png"
-dest_files=["res://.godot/imported/huh.png-da90c47958d3161a6e682ef9e1f83855.ctex"]
+source_file="res://interface/curto/vazia.png"
+dest_files=["res://.godot/imported/vazia.png-7ebf0af64a7cf5c0a7e9290777fb7928.ctex"]
 
 [params]
 

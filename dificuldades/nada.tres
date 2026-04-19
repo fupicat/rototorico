@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Dificuldade" format=3 uid="uid://dw00gptn51lk3"]
+
+[ext_resource type="Script" uid="uid://b2a0yjk5qxhsn" path="res://dificuldades/dificuldade.gd" id="1_2bju1"]
+
+[resource]
+script = ExtResource("1_2bju1")
+min_carros_tempo = 999999.0
+max_carros_tempo = 999999.0
+min_pedestre_tempo = 999999.0
+max_pedestre_tempo = 999999.0
+metadata/_custom_type_script = "uid://b2a0yjk5qxhsn"

@@ -13,8 +13,10 @@ const VERMELHO = preload("res://caminho/vermelho.png")
 @onready var timer_pedestres := $TimerPedestres
 @onready var curto := $"../Curto"
 @export var oposto: Caminho
-@export var dificuldades: Array[Dificuldade]
+@export var dificuldades: Array[DificuldadeTime]
 var difa: int = 0
+@onready var dificuldade_atual := dificuldades[0].dificuldade
+@onready var time_to_proxima_dificuldade: float = dificuldades[1].tempo_necessario
 signal bloqueado_mudou(novo: bool)
 var bloqueado := false:
 	set(value):
@@ -26,15 +28,17 @@ var timer := 0.0
 
 
 func _ready() -> void:
-	timer_carros.wait_time = randf_range(dificuldades[difa].min_carros_tempo, dificuldades[difa].max_carros_tempo)
+	timer_carros.wait_time = randf_range(dificuldade_atual.min_carros_tempo, dificuldade_atual.max_carros_tempo)
 	timer_carros.start()
-	timer_pedestres.wait_time = randf_range(dificuldades[difa].min_pedestre_tempo, dificuldades[difa].max_pedestre_tempo)
+	timer_pedestres.wait_time = randf_range(dificuldade_atual.min_pedestre_tempo, dificuldade_atual.max_pedestre_tempo)
 	timer_pedestres.start()
 	curto.anao.connect(func():
 		$Sinal/Sprite.hide()
 		$Sinal/Quebrado.show()
+		$Button.disabled = true
 		$Sinal/Quebrado/AnimationPlayer.play("boing")
 		await $Sinal/Quebrado/AnimationPlayer.animation_finished
+		$Button.disabled = false
 		$Sinal/Quebrado/AnimationPlayer.play("pulsar")
 	)
 	curto.asim.connect(func():
@@ -46,11 +50,13 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	timer += delta
-	if difa != dificuldades.size() - 1 and timer >= dificuldades[difa + 1].tempo_necessario:
+	if difa != dificuldades.size() - 1 and timer >= time_to_proxima_dificuldade:
 		difa += 1
-		timer_carros.wait_time = randf_range(dificuldades[difa].min_carros_tempo, dificuldades[difa].max_carros_tempo)
+		dificuldade_atual = dificuldades[difa].dificuldade
+		time_to_proxima_dificuldade = dificuldades[difa+1].tempo_necessario
+		timer_carros.wait_time = randf_range(dificuldade_atual.min_carros_tempo, dificuldade_atual.max_carros_tempo)
 		timer_carros.start()
-		timer_pedestres.wait_time = randf_range(dificuldades[difa].min_pedestre_tempo, dificuldades[difa].max_pedestre_tempo)
+		timer_pedestres.wait_time = randf_range(dificuldade_atual.min_pedestre_tempo, dificuldade_atual.max_pedestre_tempo)
 		timer_pedestres.start()
 	for i in range(pos.size()):
 		var carro := pos[i].carro
@@ -94,26 +100,26 @@ func _process(delta: float) -> void:
 
 
 func _on_timer_carros_timeout() -> void:
-	if pos[0].carro:
-		await pos[0].liberou
+	if pos[1].carro:
+		await pos[1].liberou
 	var carro = CARRO.instantiate() as Carro
-	if randf() < dificuldades[difa].chance_ambulancia:
+	if randf() < dificuldade_atual.chance_ambulancia:
 		carro.is_ambulancia = true
 	add_child(carro)
 	carro.indo_target_pos = pos[0]
 	pos[0].carro = carro
 	carro.global_position = pos[0].global_position
-	timer_carros.wait_time = randf_range(dificuldades[difa].min_carros_tempo, dificuldades[difa].max_carros_tempo)
+	timer_carros.wait_time = randf_range(dificuldade_atual.min_carros_tempo, dificuldade_atual.max_carros_tempo)
 	timer_carros.start()
 
 
 func _on_timer_pedestres_timeout() -> void:
-	timer_pedestres.wait_time = randf_range(dificuldades[difa].min_pedestre_tempo, dificuldades[difa].max_pedestre_tempo)
+	timer_pedestres.wait_time = randf_range(dificuldade_atual.min_pedestre_tempo, dificuldade_atual.max_pedestre_tempo)
 	timer_pedestres.start()
 	if pedestres.size() >= max_pedestres:
 		return
 	var pedestre = PEDESTRE.instantiate() as Pedestre
-	if randf() < dificuldades[difa].chance_ladrao:
+	if randf() < dificuldade_atual.chance_ladrao:
 		pedestre.is_ladrao = true
 	pedestres.append(pedestre)
 	pedestre.direcao = Vector2.UP.rotated(rotation)
