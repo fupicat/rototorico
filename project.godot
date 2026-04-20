@@ -68,7 +68,10 @@ locale/translation_remaps={
 "res://interface/jogar1.png": PackedStringArray("res://interface/play1.png:en"),
 "res://interface/jogar2.png": PackedStringArray("res://interface/play2.png:en"),
 "res://interface/jogar3.png": PackedStringArray("res://interface/play3.png:en"),
-"res://interface/logo_br.png": PackedStringArray("res://interface/logo.png:en")
+"res://interface/logo_br.png": PackedStringArray("res://interface/logo.png:en"),
+"res://interface/voltar1.png": PackedStringArray("res://interface/back1.png:en"),
+"res://interface/voltar2.png": PackedStringArray("res://interface/back2.png:en"),
+"res://interface/voltar3.png": PackedStringArray("res://interface/back3.png:en")
 }
 
 [physics]
