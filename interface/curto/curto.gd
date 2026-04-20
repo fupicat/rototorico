@@ -24,6 +24,8 @@ func _process(delta: float) -> void:
 func _on_bloqueado_mudou(_novo: bool) -> void:
 	value += 10
 	if value == 100:
+		$Curto.play()
+		$Boom.play()
 		$AnimationPlayer.play("pulsar")
 		deu_curto = true
 		anao.emit()

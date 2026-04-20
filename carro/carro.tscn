@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://bw5km6eh7s64g" path="res://carro/coruja.png" id="7_23sy6"]
 [ext_resource type="Texture2D" uid="uid://dlwqy1qmahu4" path="res://carro/ambulancia1.png" id="7_kinmu"]
 [ext_resource type="Texture2D" uid="uid://5i6i7wfhjbg8" path="res://carro/ambulancia2.png" id="8_tdu4l"]
+[ext_resource type="AudioStream" uid="uid://bgq202pt77hhm" path="res://carro/bibi.wav" id="10_3c111"]
+[ext_resource type="AudioStream" uid="uid://bqusl2rp46j4t" path="res://carro/uooooou.wav" id="11_s2mk1"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3c111"]
 animations = [{
@@ -40,3 +42,11 @@ frame_progress = 0.8603207
 
 [node name="Coruja" type="Sprite2D" parent="." unique_id=739581978]
 texture = ExtResource("7_23sy6")
+
+[node name="Buzina" type="AudioStreamPlayer" parent="." unique_id=913668987]
+stream = ExtResource("10_3c111")
+volume_db = -24.581
+
+[node name="Uou" type="AudioStreamPlayer" parent="." unique_id=50725969]
+stream = ExtResource("11_s2mk1")
+volume_db = -15.127

@@ -15,6 +15,7 @@ signal galinaceos()
 @onready var anim := $AnimationPlayer
 @onready var sprite := $Sprite
 var is_ladrao := false
+var correu := false
 
 enum Estados {
 	ESPERANDO,
@@ -24,6 +25,12 @@ enum Estados {
 
 
 func _ready() -> void:
+	if is_ladrao:
+		$AudioStreamPlayer2.pitch_scale = randf_range(0.9, 1.4)
+		$AudioStreamPlayer2.play()
+	else:
+		$AudioStreamPlayer.pitch_scale = randf_range(0.9, 1.4)
+		$AudioStreamPlayer.play()
 	global_rotation = 0.0
 	raio.target_position = direcao * 70
 	if direcao.is_equal_approx(Vector2.UP):
@@ -57,6 +64,10 @@ func _process(delta: float) -> void:
 			if raio.is_colliding() and raio.get_collider().get_parent() == get_parent():
 				estado = Estados.ESPERANDO
 		Estados.CORRENDO:
+			if not correu:
+				$Whoosh.pitch_scale = randf_range(1.5, 3.0)
+				$Whoosh.play()
+				correu = true
 			brabeza -= delta * 20
 			anim.speed_scale = 4
 			global_position += direcao * SPEED * 4 * delta
@@ -72,7 +83,7 @@ func _on_area_entered(area: Area2D) -> void:
 		estado = Estados.CORRENDO
 	if area.name == "Galinheiro":
 		if is_ladrao:
-			Brabeza.brabeza += 40
+			Brabeza.brabeza += 30
 		galinaceos.emit()
 
 

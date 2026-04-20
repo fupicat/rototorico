@@ -10,19 +10,22 @@ config_version=5
 
 [application]
 
-config/name="zootatoria"
-run/main_scene="uid://c5fy371g2hn6j"
+config/name="Roundadoodledoo"
+run/main_scene="uid://d1ikf7qtn8rse"
 config/features=PackedStringArray("4.6", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://dc7qtl2eq3pgp"
 
 [autoload]
 
 Brabeza="*uid://caay5asxqpjj3"
+Musica="uid://dvs1wm0hegvgq"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=1280
+window/size/window_width_override=720
+window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 
 [input]
@@ -55,9 +58,17 @@ right={
 [internationalization]
 
 locale/translation_remaps={
+"res://interface/como1.png": PackedStringArray("res://interface/how1.png:en"),
+"res://interface/como2.png": PackedStringArray("res://interface/how2.png:en"),
+"res://interface/como3.png": PackedStringArray("res://interface/how3.png:en"),
+"res://interface/como_jogar.png": PackedStringArray("res://interface/how_to_play.png:en"),
 "res://interface/de_novo.png": PackedStringArray("res://interface/try_again.png:en"),
 "res://interface/de_novo_hover.png": PackedStringArray("res://interface/try_again_hover.png:en"),
-"res://interface/de_novo_press.png": PackedStringArray("res://interface/try_again_press.png:en")
+"res://interface/de_novo_press.png": PackedStringArray("res://interface/try_again_press.png:en"),
+"res://interface/jogar1.png": PackedStringArray("res://interface/play1.png:en"),
+"res://interface/jogar2.png": PackedStringArray("res://interface/play2.png:en"),
+"res://interface/jogar3.png": PackedStringArray("res://interface/play3.png:en"),
+"res://interface/logo_br.png": PackedStringArray("res://interface/logo.png:en")
 }
 
 [physics]

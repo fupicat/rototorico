@@ -6,6 +6,7 @@ const CARRO = preload("res://carro/carro.tscn")
 const PEDESTRE = preload("res://pedestre/pedestre.tscn")
 const VERDE = preload("res://caminho/verde.png")
 const VERMELHO = preload("res://caminho/vermelho.png")
+const EXPLOSAO = preload("res://explosao/explosao.tscn")
 
 @onready var pos: Array[Pos] = [$Pos0, $Pos1, $Pos2, $Pos3, $Pos4]
 @onready var rotatoria: Rotatoria = %Rotatoria
@@ -50,7 +51,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	timer += delta
-	if difa != dificuldades.size() - 1 and timer >= time_to_proxima_dificuldade:
+	if difa != dificuldades.size() - 2 and timer >= time_to_proxima_dificuldade:
 		difa += 1
 		dificuldade_atual = dificuldades[difa].dificuldade
 		time_to_proxima_dificuldade = dificuldades[difa+1].tempo_necessario
@@ -124,6 +125,8 @@ func _on_timer_pedestres_timeout() -> void:
 	pedestres.append(pedestre)
 	pedestre.direcao = Vector2.UP.rotated(rotation)
 	pedestre.galinaceos.connect(func():
+		$Pop.pitch_scale = randf_range(1.0, 2.0)
+		$Pop.play()
 		$Galinheiro/AnimationPlayer.stop()
 		$Galinheiro/AnimationPlayer.play("entra")
 		pedestre.queue_free()
@@ -138,9 +141,25 @@ func _on_timer_pedestres_timeout() -> void:
 func _on_button_toggled(toggled_on: bool) -> void:
 	if curto.deu_curto:
 		return
+	$Click.pitch_scale = randf_range(0.8, 1.2)
+	$Click.play()
 	bloqueado = toggled_on
 	$NaoPedestrar/Faixa/AnimationPlayer.play("in" if toggled_on else "out")
 	$Sinal/AnimationPlayer.stop()
 	$Sinal/Sprite.texture = VERDE if toggled_on else VERMELHO
 	$Sinal/AnimationPlayer.play("boing")
 	$NaoPedestrar/CollisionShape2D.disabled = toggled_on
+
+
+func _on_game_over_perdeu() -> void:
+	timer_carros.stop()
+	timer_pedestres.stop()
+	for child in get_children():
+		if child is Carro or child is Pedestre:
+			await get_tree().create_timer(0.2).timeout
+			var explosao := EXPLOSAO.instantiate()
+			explosao.scale = Vector2(0.5, 0.5)
+			explosao.get_node("AudioStreamPlayer").volume_db = -5
+			get_parent().add_child(explosao)
+			explosao.global_position = child.global_position
+			child.queue_free()

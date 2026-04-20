@@ -24,12 +24,19 @@
 [ext_resource type="Texture2D" uid="uid://gsdpxdaalmlc" path="res://interface/brabeza/erm.png" id="15_074og"]
 [ext_resource type="Texture2D" uid="uid://h7edv8syb0hc" path="res://interface/brabeza/huh.png" id="16_cegan"]
 [ext_resource type="Texture2D" uid="uid://cbuc2nh62par" path="res://interface/brabeza/grrrr.png" id="17_82xsv"]
+[ext_resource type="AudioStream" uid="uid://fpybolndf0wt" path="res://interface/curto/curto.wav" id="17_ok6jj"]
+[ext_resource type="AudioStream" uid="uid://nb37fwioemea" path="res://explosao/boom.wav" id="18_facbu"]
+[ext_resource type="AudioStream" uid="uid://cogei0wi5tjl8" path="res://interface/brabeza/haha.wav" id="19_4k2k6"]
 [ext_resource type="Texture2D" uid="uid://f2oj73sb12cv" path="res://interface/game_over.png" id="19_getpj"]
 [ext_resource type="Texture2D" uid="uid://cyk3q2nrh88wc" path="res://interface/norgets.png" id="20_ryguw"]
+[ext_resource type="AudioStream" uid="uid://bgdtey7b8va2u" path="res://interface/brabeza/hmmm.wav" id="21_0rl1p"]
 [ext_resource type="Texture2D" uid="uid://nr3bnxc7j46w" path="res://interface/de_novo.png" id="21_d13ii"]
 [ext_resource type="FontFile" uid="uid://hkslsabv46tu" path="res://Chewy-Regular.ttf" id="22_1u8w0"]
 [ext_resource type="Texture2D" uid="uid://ds4nu8ah3upch" path="res://interface/de_novo_press.png" id="22_d13ii"]
 [ext_resource type="Texture2D" uid="uid://bnbw62djg8c2a" path="res://interface/de_novo_hover.png" id="23_1u8w0"]
+[ext_resource type="AudioStream" uid="uid://v3cmkejjxqpv" path="res://interface/brabeza/huh.wav" id="23_ok6jj"]
+[ext_resource type="AudioStream" uid="uid://xrjdknuprytv" path="res://interface/brabeza/grrrr.wav" id="25_facbu"]
+[ext_resource type="AudioStream" uid="uid://c7c8yis3g8524" path="res://caminho/click.wav" id="34_facbu"]
 
 [sub_resource type="Curve2D" id="Curve2D_5vw27"]
 _data = {
@@ -591,6 +598,13 @@ script = ExtResource("13_2cqfq")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Curto" unique_id=1567989003]
 libraries/ = SubResource("AnimationLibrary_yaehf")
 
+[node name="Curto" type="AudioStreamPlayer" parent="Curto" unique_id=962034595]
+stream = ExtResource("17_ok6jj")
+
+[node name="Boom" type="AudioStreamPlayer" parent="Curto" unique_id=2007980140]
+stream = ExtResource("18_facbu")
+pitch_scale = 1.58
+
 [node name="BrabezaBar" type="ProgressBar" parent="." unique_id=1904499999]
 self_modulate = Color(1, 1, 1, 0)
 offset_left = 526.0
@@ -604,20 +618,36 @@ script = ExtResource("4_1bvp3")
 position = Vector2(114, 110)
 texture = ExtResource("6_4c57u")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="BrabezaBar/Eba" unique_id=544007144]
+stream = ExtResource("19_4k2k6")
+volume_db = -12.291
+
 [node name="Erm" type="Sprite2D" parent="BrabezaBar" unique_id=1523173874]
 visible = false
 position = Vector2(114, 110)
 texture = ExtResource("15_074og")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="BrabezaBar/Erm" unique_id=1648511657]
+stream = ExtResource("21_0rl1p")
+volume_db = -10.4
 
 [node name="Huh" type="Sprite2D" parent="BrabezaBar" unique_id=1026788173]
 visible = false
 position = Vector2(114, 110)
 texture = ExtResource("16_cegan")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="BrabezaBar/Huh" unique_id=421054247]
+stream = ExtResource("23_ok6jj")
+volume_db = -10.4
+
 [node name="Grrrr" type="Sprite2D" parent="BrabezaBar" unique_id=713642378]
 visible = false
 position = Vector2(113, 82)
 texture = ExtResource("17_82xsv")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="BrabezaBar/Grrrr" unique_id=2142615769]
+stream = ExtResource("25_facbu")
+volume_db = -7.564
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="BrabezaBar" unique_id=667804238]
 libraries/ = SubResource("AnimationLibrary_82xsv")
@@ -664,6 +694,10 @@ texture_hover = ExtResource("23_1u8w0")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="GameOver" unique_id=1027632604]
 libraries/ = SubResource("AnimationLibrary_0odxb")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameOver" unique_id=664907778]
+stream = ExtResource("34_facbu")
+volume_db = -6.618
+
 [node name="Tempo" type="Sprite2D" parent="." unique_id=2008237957]
 z_index = 10
 position = Vector2(143, 69.5)
@@ -692,6 +726,10 @@ color = Color(0, 0, 0, 1)
 libraries/ = SubResource("AnimationLibrary_xuqvo")
 autoplay = &"in"
 
+[connection signal="perdeu" from="GameOver" to="Caminho" method="_on_game_over_perdeu"]
+[connection signal="perdeu" from="GameOver" to="Caminho2" method="_on_game_over_perdeu"]
+[connection signal="perdeu" from="GameOver" to="Caminho3" method="_on_game_over_perdeu"]
+[connection signal="perdeu" from="GameOver" to="Caminho4" method="_on_game_over_perdeu"]
 [connection signal="pressed" from="GameOver/TextureButton" to="GameOver" method="_on_button_pressed"]
 
 [editable path="Caminho"]

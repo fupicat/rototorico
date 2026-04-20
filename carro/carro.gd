@@ -28,7 +28,11 @@ enum Estados {
 
 
 func _ready() -> void:
+	$Buzina.pitch_scale = randf_range(0.9, 1.2)
+	$Buzina.play()
 	if is_ambulancia:
+		$Uou.pitch_scale = randf_range(0.9, 1.2)
+		$Uou.play()
 		$Sprite.hide()
 		$AnimatedSprite2D.show()
 	else:
@@ -42,9 +46,10 @@ func _process(delta: float) -> void:
 			global_position = indo_target_pos.global_position
 			global_rotation = indo_target_pos.global_rotation
 			if procure_saida:
-				if global_position.distance_to(procure_saida.global_position) < 200:
-					brabeza += delta * (4 if is_ambulancia else 1)
-					Brabeza.brabeza += delta * (4 if is_ambulancia else 1)
+				var distancia := global_position.distance_to(procure_saida.global_position)
+				if distancia < 200:
+					brabeza += delta * (24 if is_ambulancia else 4)
+					Brabeza.brabeza += delta * (24 if is_ambulancia else 4)
 					achou_saida.emit()
 			else:
 				brabeza += delta * (4 if is_ambulancia else 1)

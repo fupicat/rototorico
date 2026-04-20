@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://c0ivw5hcqh378" path="res://caminho/vermelho.png" id="4_rr4kg"]
 [ext_resource type="Texture2D" uid="uid://bmw77jy6ig38r" path="res://caminho/quebrado.png" id="5_6a8vb"]
 [ext_resource type="Texture2D" uid="uid://lw3o5w0jtqbn" path="res://decoracao/galinheiro.png" id="5_rr4kg"]
+[ext_resource type="AudioStream" uid="uid://c7c8yis3g8524" path="res://caminho/click.wav" id="7_q3pah"]
+[ext_resource type="AudioStream" uid="uid://bj22222t0sov6" path="res://caminho/pop.wav" id="8_kfuaf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
 size = Vector2(63, 268)
@@ -317,23 +319,23 @@ one_shot = true
 one_shot = true
 
 [node name="Pos0" type="Marker2D" parent="." unique_id=1052371742]
-position = Vector2(-797, 68)
+position = Vector2(-797, 70)
 script = ExtResource("2_v1oci")
 
 [node name="Pos1" type="Marker2D" parent="." unique_id=1654729477]
-position = Vector2(-629, 68)
+position = Vector2(-629, 70)
 script = ExtResource("2_v1oci")
 
 [node name="Pos2" type="Marker2D" parent="." unique_id=1177600996]
-position = Vector2(-469, 68)
+position = Vector2(-469, 70)
 script = ExtResource("2_v1oci")
 
 [node name="Pos3" type="Marker2D" parent="." unique_id=812426616]
-position = Vector2(407, 68)
+position = Vector2(407, 70)
 script = ExtResource("2_v1oci")
 
 [node name="Pos4" type="Marker2D" parent="." unique_id=348709269]
-position = Vector2(765, 68)
+position = Vector2(765, 70)
 script = ExtResource("2_v1oci")
 
 [node name="NaoPedestrar" type="Area2D" parent="." unique_id=1977881128]
@@ -401,6 +403,15 @@ position = Vector2(0, -42)
 shape = SubResource("RectangleShape2D_rr4kg")
 
 [node name="Cooldown" type="Timer" parent="." unique_id=868223739]
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=224899534]
+stream = ExtResource("7_q3pah")
+volume_db = -7.564
+
+[node name="Pop" type="AudioStreamPlayer" parent="." unique_id=1205829376]
+stream = ExtResource("8_kfuaf")
+volume_db = -7.564
+pitch_scale = 1.91
 
 [connection signal="timeout" from="TimerCarros" to="." method="_on_timer_carros_timeout"]
 [connection signal="timeout" from="TimerPedestres" to="." method="_on_timer_pedestres_timeout"]

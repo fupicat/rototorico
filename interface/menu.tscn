@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://d1ikf7qtn8rse"]
+
+[ext_resource type="Script" uid="uid://dg4iemppkyflr" path="res://interface/menu.gd" id="1_hobu1"]
+[ext_resource type="Texture2D" uid="uid://bi478205y7pov" path="res://interface/menu.png" id="1_naunn"]
+[ext_resource type="Texture2D" uid="uid://d3qkw3qv2xxe8" path="res://interface/logo_br.png" id="2_sj848"]
+[ext_resource type="Texture2D" uid="uid://d4jplmmnv1qhe" path="res://interface/br.png" id="4_ri30e"]
+[ext_resource type="Texture2D" uid="uid://bpun2cisya6iq" path="res://interface/en.png" id="5_0g5nf"]
+[ext_resource type="Texture2D" uid="uid://debayt70ojlp" path="res://interface/jogar1.png" id="6_13n8a"]
+[ext_resource type="Texture2D" uid="uid://4a41vlcoa5q1" path="res://interface/jogar3.png" id="7_jun4u"]
+[ext_resource type="Texture2D" uid="uid://b4k4328o8o3oy" path="res://interface/jogar2.png" id="8_5v3vb"]
+[ext_resource type="Texture2D" uid="uid://bv1ux2twmmduu" path="res://interface/como1.png" id="9_f6ygm"]
+[ext_resource type="Texture2D" uid="uid://baqdsqqarkb4d" path="res://interface/como3.png" id="10_eu2qm"]
+[ext_resource type="Texture2D" uid="uid://5l44d4eaaqdy" path="res://interface/como2.png" id="11_bc2x0"]
+[ext_resource type="Texture2D" uid="uid://tlh8kinq2vyb" path="res://interface/como_jogar.png" id="12_eu2qm"]
+[ext_resource type="Texture2D" uid="uid://261al11vyh34" path="res://interface/voltar1.png" id="13_bc2x0"]
+[ext_resource type="Texture2D" uid="uid://bc75gwfgjgp5d" path="res://interface/voltar3.png" id="14_ajw5a"]
+[ext_resource type="Texture2D" uid="uid://bi1reyq3xftur" path="res://interface/voltar2.png" id="15_6omhb"]
+[ext_resource type="AudioStream" uid="uid://c7c8yis3g8524" path="res://caminho/click.wav" id="16_bc2x0"]
+
+[sub_resource type="Animation" id="Animation_0odxb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_lswn8"]
+resource_name = "in"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_a6jrf"]
+resource_name = "out"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_13n8a"]
+_data = {
+&"RESET": SubResource("Animation_0odxb"),
+&"in": SubResource("Animation_lswn8"),
+&"out": SubResource("Animation_a6jrf")
+}
+
+[node name="Menu" type="Control" unique_id=1352921955]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hobu1")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=429134064]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_naunn")
+
+[node name="LogoBr" type="Sprite2D" parent="." unique_id=1837186237]
+position = Vector2(344, 161)
+texture = ExtResource("2_sj848")
+
+[node name="BR" type="TextureButton" parent="." unique_id=736788019]
+layout_mode = 0
+offset_left = 1113.0
+offset_top = 30.0
+offset_right = 1246.0
+offset_bottom = 116.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_ri30e")
+
+[node name="EN" type="TextureButton" parent="." unique_id=951485525]
+layout_mode = 0
+offset_left = 953.0
+offset_top = 30.0
+offset_right = 1087.0
+offset_bottom = 116.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_0g5nf")
+
+[node name="Jogar" type="TextureButton" parent="." unique_id=703673332]
+layout_mode = 0
+offset_left = 649.0
+offset_top = 884.0
+offset_right = 1272.0
+offset_bottom = 1114.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_13n8a")
+texture_pressed = ExtResource("7_jun4u")
+texture_hover = ExtResource("8_5v3vb")
+
+[node name="InstrucoesButton" type="TextureButton" parent="." unique_id=368784479]
+layout_mode = 0
+offset_left = 649.0
+offset_top = 1108.0
+offset_right = 1272.0
+offset_bottom = 1266.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("9_f6ygm")
+texture_pressed = ExtResource("10_eu2qm")
+texture_hover = ExtResource("11_bc2x0")
+
+[node name="Fade" type="ColorRect" parent="." unique_id=2000218254]
+visible = false
+z_index = 1000
+layout_mode = 0
+offset_left = -9.0
+offset_top = -7.0
+offset_right = 1294.0
+offset_bottom = 1296.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fade" unique_id=1889355256]
+libraries/ = SubResource("AnimationLibrary_13n8a")
+autoplay = &"in"
+
+[node name="Instrucoes" type="TextureRect" parent="." unique_id=1590179964]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -763.5
+offset_top = -763.0
+offset_right = 763.5
+offset_bottom = 763.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_eu2qm")
+
+[node name="Voltar" type="TextureButton" parent="Instrucoes" unique_id=1803005651]
+layout_mode = 0
+offset_left = 880.5
+offset_top = 1194.0
+offset_right = 1282.5
+offset_bottom = 1352.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("13_bc2x0")
+texture_pressed = ExtResource("14_ajw5a")
+texture_hover = ExtResource("15_6omhb")
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=132095788]
+stream = ExtResource("16_bc2x0")
+volume_db = -9.455
+
+[connection signal="pressed" from="BR" to="." method="_on_br_pressed"]
+[connection signal="pressed" from="EN" to="." method="_on_en_pressed"]
+[connection signal="pressed" from="Jogar" to="." method="_on_jogar_pressed"]
+[connection signal="pressed" from="InstrucoesButton" to="." method="_on_instrucoes_button_pressed"]
+[connection signal="pressed" from="Instrucoes/Voltar" to="." method="_on_voltar_pressed"]
