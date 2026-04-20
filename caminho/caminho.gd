@@ -51,10 +51,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	timer += delta
-	if difa != dificuldades.size() - 2 and timer >= time_to_proxima_dificuldade:
+	if difa != dificuldades.size() - 1 and timer >= time_to_proxima_dificuldade:
 		difa += 1
 		dificuldade_atual = dificuldades[difa].dificuldade
-		time_to_proxima_dificuldade = dificuldades[difa+1].tempo_necessario
+		if difa != dificuldades.size() - 1:
+			time_to_proxima_dificuldade = dificuldades[difa+1].tempo_necessario
 		timer_carros.wait_time = randf_range(dificuldade_atual.min_carros_tempo, dificuldade_atual.max_carros_tempo)
 		timer_carros.start()
 		timer_pedestres.wait_time = randf_range(dificuldade_atual.min_pedestre_tempo, dificuldade_atual.max_pedestre_tempo)
